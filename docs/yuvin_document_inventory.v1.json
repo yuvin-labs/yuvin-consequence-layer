@@ -4,7 +4,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "ARCHITECTURE.md",
       "product_owner": "yuvin",
@@ -17,7 +17,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "CHANGELOG.md",
       "product_owner": "yuvin",
@@ -30,7 +30,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "DIRECTORY_MAP.md",
       "product_owner": "yuvin",
@@ -43,7 +43,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/action-packs/AUTHORING.md",
       "product_owner": "yuvin",
@@ -56,7 +56,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/action-packs/DEPLOYMENT.md",
       "product_owner": "yuvin",
@@ -69,7 +69,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/action-packs/GITHUB_ISSUE.md",
       "product_owner": "yuvin",
@@ -82,7 +82,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/action-packs/README.md",
       "product_owner": "yuvin",
@@ -95,7 +95,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/ACTION_LIFECYCLE.md",
       "product_owner": "yuvin",
@@ -108,7 +108,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/ACTION_PACKS.md",
       "product_owner": "yuvin",
@@ -121,7 +121,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/API_REFERENCE.md",
       "product_owner": "yuvin",
@@ -134,7 +134,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/CONNECTORS.md",
       "product_owner": "yuvin",
@@ -147,7 +147,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/DECISION_WORKBENCH.md",
       "product_owner": "yuvin",
@@ -160,7 +160,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/DEVELOPMENT.md",
       "product_owner": "yuvin",
@@ -173,7 +173,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/GETTING_STARTED.md",
       "product_owner": "yuvin",
@@ -186,7 +186,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/LIVE_PROVIDER_INTAKE_PLAN.md",
       "product_owner": "yuvin",
@@ -199,7 +199,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/MCP_CLIENTS.md",
       "product_owner": "yuvin",
@@ -212,7 +212,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/PHASE9_BLOCKER_HARDENING_PLAN.md",
       "product_owner": "yuvin",
@@ -225,7 +225,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/PHASE9_EXTERNAL_REALITY_QUALIFICATION_PLAN.md",
       "product_owner": "yuvin",
@@ -238,7 +238,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/PILOT_RUNBOOK.md",
       "product_owner": "yuvin",
@@ -251,7 +251,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/README.md",
       "product_owner": "yuvin",
@@ -264,7 +264,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/RELEASE_EVIDENCE.md",
       "product_owner": "yuvin",
@@ -277,7 +277,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/runbooks/YUVIN_GITHUB_CREATE_ISSUE_SANDBOX_SETUP.md",
       "product_owner": "yuvin",
@@ -290,7 +290,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/SECURITY_MODEL.md",
       "product_owner": "yuvin",
@@ -303,7 +303,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/plans/2026-08-20-bootstrap-authority-cleanup-remediation.md",
       "product_owner": "yuvin",
@@ -316,7 +316,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/plans/2026-08-20-yuvin-only-extraction.md",
       "product_owner": "yuvin",
@@ -329,7 +329,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/plans/2026-08-21-yuvin-sealed-state-export-remediation.md",
       "product_owner": "yuvin",
@@ -342,7 +342,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/plans/2026-10-13-decision-workbench.md",
       "product_owner": "yuvin",
@@ -355,7 +355,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/specs/2026-08-20-bootstrap-authority-cleanup-remediation-design.md",
       "product_owner": "yuvin",
@@ -368,7 +368,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/specs/2026-08-20-yuvin-only-extraction-design.md",
       "product_owner": "yuvin",
@@ -381,7 +381,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/specs/2026-08-21-yuvin-sealed-state-export-design.md",
       "product_owner": "yuvin",
@@ -394,7 +394,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/superpowers/specs/2026-10-13-decision-workbench-design.md",
       "product_owner": "yuvin",
@@ -407,7 +407,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_CONSEQUENCE_PASSPORT_PRODUCTIZATION_PLAN.md",
       "product_owner": "yuvin",
@@ -420,7 +420,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_CONSOLE_FULL_COMPLETION_PLAN.md",
       "product_owner": "yuvin",
@@ -433,7 +433,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_DEEP_GOVERNANCE_COMPLETION_PLAN.md",
       "product_owner": "yuvin",
@@ -446,7 +446,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/YUVIN_DEPLOYMENT.md",
       "product_owner": "yuvin",
@@ -459,7 +459,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/YUVIN_EXTRACTION_RELEASE_RECORD.md",
       "product_owner": "yuvin",
@@ -472,7 +472,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_KERNEL_THREE_ACTION_PRODUCTION_PLAN.md",
       "product_owner": "yuvin",
@@ -485,7 +485,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "docs/YUVIN_OPERATOR_GUIDE.md",
       "product_owner": "yuvin",
@@ -498,7 +498,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_PRODUCTION_CONNECTOR_PLATFORM_PLAN.md",
       "product_owner": "yuvin",
@@ -511,7 +511,7 @@
     {
       "canonical_replacement": "docs/README.md",
       "class": "archived",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "historical_or_optional",
       "path": "docs/YUVIN_PRODUCTIZATION_AND_CONSOLE_REBUILD_PLAN.md",
       "product_owner": "yuvin",
@@ -524,7 +524,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "PRODUCT.md",
       "product_owner": "yuvin",
@@ -537,20 +537,20 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "README.md",
       "product_owner": "yuvin",
       "production_claim": true,
       "profile_or_capability_relevance": "governance",
-      "sha256": "sha256:3d39cbde4732501dc85d3ceac9a769a300b596d76799ff3d65bda7318197d882",
+      "sha256": "sha256:40bbd5b3f01ac545c11677bc771bc68cbab7b7d7bd6990f3c44e806962a4ba8c",
       "title": "Consequence Layer",
       "unclassified": false
     },
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/docs/ACTION_CATALOG.md",
       "product_owner": "yuvin",
@@ -563,7 +563,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/docs/ARCHITECTURE.md",
       "product_owner": "yuvin",
@@ -576,7 +576,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/docs/OPERATIONS.md",
       "product_owner": "yuvin",
@@ -589,7 +589,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/docs/QUALIFICATION.md",
       "product_owner": "yuvin",
@@ -602,7 +602,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/docs/SECURITY.md",
       "product_owner": "yuvin",
@@ -615,7 +615,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/github/README.md",
       "product_owner": "yuvin",
@@ -628,7 +628,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/docs/ACTION_CATALOG.md",
       "product_owner": "yuvin",
@@ -641,7 +641,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/docs/ARCHITECTURE.md",
       "product_owner": "yuvin",
@@ -654,7 +654,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/docs/OPERATIONS.md",
       "product_owner": "yuvin",
@@ -667,7 +667,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/docs/QUALIFICATION.md",
       "product_owner": "yuvin",
@@ -680,7 +680,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/docs/SECURITY.md",
       "product_owner": "yuvin",
@@ -693,7 +693,7 @@
     {
       "canonical_replacement": "",
       "class": "canonical",
-      "last_verified_commit": "unknown",
+      "last_verified_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
       "link_check_status": "checked_by_documentation_contract",
       "path": "yuvin/connectors/stripe/README.md",
       "product_owner": "yuvin",
@@ -704,7 +704,7 @@
       "unclassified": false
     }
   ],
-  "repository_commit": "unknown",
+  "repository_commit": "61721e7139c24676b4b8015cbc31fc27fbb281b9",
   "schema_version": "yuvin.document_inventory.v1",
   "unclassified_document_count": 0
 }

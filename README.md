@@ -9,6 +9,23 @@ truth, and records an auditable receipt chain.
 approval, connector response, or HTTP success is not proof that the intended
 real-world outcome occurred.
 
+## Try it without provider credentials
+
+With Python 3.11 or newer in a virtual environment, run the following test. It uses a simulated GitHub provider and an isolated local state
+store. It exercises proposal, approval, dispatch and readback without a GitHub
+token, Stripe key or model account.
+
+```sh
+git clone https://github.com/yuvin-labs/yuvin-consequence-layer.git
+cd yuvin-consequence-layer
+python -m pip install -e ".[dev]"
+python -m pytest -q tests/test_yuvin_github_action_pack_runtime.py::test_github_create_issue_runtime_reaches_verified_through_canonical_flow
+```
+
+Expect one passing test. It checks that the approved request creates one
+simulated issue and that a separate provider read supports the `VERIFIED` state.
+Start here when evaluating the alpha.
+
 ## Install and start
 
 Consequence Layer requires Python 3.11 or newer. From the repository:
@@ -57,17 +74,6 @@ Only authenticated sealed-v2 bundles are accepted. `--canonical-projection`
 exports the allowlisted canonical action chain from an ordinary app database; it
 is not a full database backup or disaster-recovery contract.
 
-## Try the governed action flow locally
-
-The following test uses a simulated GitHub provider and an isolated local state
-store. It exercises proposal, approval, dispatch and readback without a GitHub
-token, Stripe key or model account.
-
-```sh
-python -m pip install -e ".[dev]"
-python -m pytest -q tests/test_yuvin_github_action_pack_runtime.py::test_github_create_issue_runtime_reaches_verified_through_canonical_flow
-```
-
 ## Governed action flow
 
 ```text
@@ -107,6 +113,7 @@ or deployment into a certified one.
 ## Documentation
 
 - [Product definition](PRODUCT.md)
+- [Contributing and sharing feedback](CONTRIBUTING.md)
 - [Security reporting](SECURITY.md)
 - [ConsequenceBench evaluation project](https://github.com/yuvin-labs/consequencebench)
 - [Architecture](ARCHITECTURE.md)
