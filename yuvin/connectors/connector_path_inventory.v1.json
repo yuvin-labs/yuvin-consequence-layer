@@ -1,0 +1,23 @@
+{
+  "schema_version": "yuvin.connector_path_inventory.v1",
+  "records": [
+    {
+      "path": "yuvin/connectors/github/client.py",
+      "classification": "canonical",
+      "purpose": "GitHub issue transport invoked only through the governed action runtime.",
+      "external_call_capable": true,
+      "effect_capable": true,
+      "authority_path": "canonical_membrane",
+      "owner": "governed-action-packs"
+    },
+    {
+      "path": "yuvin/connectors/connector_path_inventory.v1.json",
+      "classification": "canonical",
+      "purpose": "Executable selected-connector path inventory.",
+      "external_call_capable": false,
+      "effect_capable": false,
+      "authority_path": "not_applicable",
+      "owner": "governed-action-packs"
+    }
+  ]
+}

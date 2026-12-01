@@ -1,0 +1,74 @@
+{
+  "schema_version": "yuvin.connector_package.v1",
+  "connector_id": "stripe",
+  "display_name": "Stripe Refunds",
+  "provider": "Stripe",
+  "category": "payments",
+  "summary": "Governed Stripe test-mode refunds with exact monetary bounds and source readback.",
+  "mode": "test_mode_only",
+  "risk_tier": "critical",
+  "action_group_labels": {
+    "refunds": "Refunds"
+  },
+  "action_groups": {
+    "refunds": [
+      "issue_refund"
+    ]
+  },
+  "externally_qualified_action_ids": [
+    "issue_refund"
+  ],
+  "qualification": {
+    "implementation_action_count": 1,
+    "external_action_type_count": 1,
+    "false_verified_count": 0,
+    "duplicate_effect_count": 0,
+    "production_certified": false
+  },
+  "external_blockers": [
+    "the refund action is not qualified across the complete thirteen-dimension matrix for this release",
+    "live-mode money movement and PCI compliance are not certified",
+    "production load, disaster recovery and independent security assessment are not complete"
+  ],
+  "webhook": {
+    "supported": true,
+    "ingress_path": "/api/v2/connectors/stripe/webhooks/{endpoint_id}",
+    "signature_verified": true,
+    "durable_before_acknowledgement": true,
+    "business_effect_count": 0,
+    "binding_authority": "trusted_server_endpoint_binding"
+  },
+  "console_capabilities": [
+    "inspect_action_contracts",
+    "inspect_qualification",
+    "inspect_connection_authority",
+    "inspect_webhook_posture",
+    "open_action_cases"
+  ],
+  "documentation": [
+    {
+      "title": "Package overview",
+      "path": "yuvin/connectors/stripe/README.md"
+    },
+    {
+      "title": "Architecture",
+      "path": "yuvin/connectors/stripe/docs/ARCHITECTURE.md"
+    },
+    {
+      "title": "Action catalog",
+      "path": "yuvin/connectors/stripe/docs/ACTION_CATALOG.md"
+    },
+    {
+      "title": "Security",
+      "path": "yuvin/connectors/stripe/docs/SECURITY.md"
+    },
+    {
+      "title": "Operations",
+      "path": "yuvin/connectors/stripe/docs/OPERATIONS.md"
+    },
+    {
+      "title": "Qualification",
+      "path": "yuvin/connectors/stripe/docs/QUALIFICATION.md"
+    }
+  ]
+}

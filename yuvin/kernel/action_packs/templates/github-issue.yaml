@@ -1,0 +1,118 @@
+schema_version: yuvin.connector_definition.v2
+connector:
+  id: github
+  release: github@starter-v1
+  provider: GitHub
+  source_system: github
+  category: devops
+  api_family: rest
+  api_version: "2022-11-28"
+  implementation_identity:
+    connector: github
+    implementation: github_repository_governance_adapter_v2
+  spec_identity:
+    connector: github
+    release: github@starter-v1
+    actions:
+      - create_issue
+auth:
+  schemes:
+    - id: github_app_installation
+      kind: github_app
+      preferred: true
+      credential_refs:
+        - github_app_private_key_ref
+      discovered_identity:
+        - installation_id
+        - repository_id
+      short_lived_token: true
+connection:
+  resource_selectors:
+    - installation_id
+    - repository_id
+  probe: github.connection_identity
+  egress_hosts:
+    - api.github.com
+  network_policy_ref: github.network.default
+rate_limit:
+  mode: provider_headers
+  max_attempts_per_minute: 60
+  reserved_readback_capacity: 10
+  max_concurrency: 4
+actions:
+  - id: create_issue
+    risk_tier: high
+    approval_required: true
+    effect_bearing: true
+    target_schema:
+      type: object
+      additionalProperties: false
+      required:
+        - repository_id
+      properties:
+        repository_id:
+          type: string
+          minLength: 1
+    parameter_schema:
+      type: object
+      additionalProperties: false
+      required:
+        - repository_id
+        - title
+        - body
+      properties:
+        repository_id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          minLength: 1
+          maxLength: 256
+        body:
+          type: string
+          maxLength: 65536
+    allowed_agent_supplied_fields:
+      - repository_id
+      - title
+      - body
+    trusted_resolver_fields:
+      - repository_id
+      - repository_full_name
+      - repository_node_id
+    kernel_generated_fields:
+      - effect_token
+    secret_reference_fields:
+      - github_app_private_key_ref
+    evidence_requirements:
+      - repository_verified
+    scopes:
+      issues: write
+      metadata: read
+    effect_identity:
+      fields:
+        - repository_id
+        - effect_token
+    provider_operation: POST /repos/{owner}/{repo}/issues
+    provider_idempotency:
+      kind: reconcile_before_retry
+      fields:
+        - repository_id
+        - title
+      retention_seconds: 86400
+    readback:
+      operation: GET /repos/{owner}/{repo}/issues/{issue_number}
+      identity_fields:
+        - repository_id
+      source_identity_rules:
+        repository_id: $.repository_id
+      pending_states: []
+      terminal_states:
+        - open
+        - closed
+      consistency_profile: strong_immediate
+    compensation:
+      kind: semantic_reverse
+      action: close_issue
+      residual_obligation: preserve_issue_audit_history
+    partial_effect:
+      classification: fail_closed_until_source_readback

@@ -1,0 +1,28 @@
+{
+  "schema_version": "yuvin.canonical_remediation_deletions.v1",
+  "remediation_base_commit": "c199e6222dcc71d31e030309f8bc98cffb751e43",
+  "remediation_product_head": "ad7feb9562e1562dc612e9321a84af94b51bd6ab",
+  "deleted_paths": [
+    "tests/test_optional_provider_agent_factory_integration.py",
+    "yuvin/connectors/stripe/definitions/stripe_platform.connector.v3.yaml",
+    "yuvin/connectors/stripe/external_matrix_capture.py",
+    "yuvin/connectors/stripe/platform_contracts_v3.py",
+    "yuvin/kernel/fluid/capability.py",
+    "yuvin/kernel/idle/cap_reaper.py",
+    "yuvin/kernel/operating_contracts.py",
+    "yuvin/kernel/optional_provider_contracts.py",
+    "yuvin/kernel/organ_registry.py",
+    "yuvin/kernel/proposal_normalizer.py",
+    "yuvin/kernel/security/authority_kernel.py"
+  ],
+  "removed_routes": [
+    "/api/v2/product-control/{resource_type}/{resource_id}/commands",
+    "/api/v2/product-control/{resource_type}/{resource_id}/commands/{command}"
+  ],
+  "selected_connector_actions": [
+    "github:close_issue",
+    "github:create_issue",
+    "stripe:issue_refund"
+  ],
+  "task11_deletion_manifest_sha256": "0b604188b19772be46994c055db727dd3840a6033c68b56ffbecc39dd2e90092"
+}

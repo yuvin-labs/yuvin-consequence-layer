@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.yuvin.ai/connector/definition/v2",
+  "title": "Yuvin ConnectorDefinitionV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "connector",
+    "auth",
+    "connection",
+    "rate_limit",
+    "actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "yuvin.connector_definition.v2"
+    },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "release",
+        "provider",
+        "source_system",
+        "category",
+        "api_family",
+        "api_version",
+        "implementation_identity",
+        "spec_identity"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "release": {"type": "string", "minLength": 1, "maxLength": 256},
+        "provider": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_system": {"$ref": "#/$defs/identifier"},
+        "category": {"$ref": "#/$defs/identifier"},
+        "api_family": {"$ref": "#/$defs/identifier"},
+        "api_version": {"type": "string", "minLength": 1, "maxLength": 128},
+        "implementation_identity": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "spec_identity": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemes"],
+      "properties": {
+        "schemes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "preferred",
+              "credential_refs",
+              "discovered_identity",
+              "short_lived_token"
+            ],
+            "properties": {
+              "id": {"$ref": "#/$defs/identifier"},
+              "kind": {"$ref": "#/$defs/identifier"},
+              "preferred": {"type": "boolean"},
+              "credential_refs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "_ref$"}
+              },
+              "discovered_identity": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {"type": "string", "minLength": 1}
+              },
+              "short_lived_token": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_selectors",
+        "probe",
+        "egress_hosts",
+        "network_policy_ref"
+      ],
+      "properties": {
+        "resource_selectors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "probe": {"type": "string", "minLength": 1},
+        "egress_hosts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "not": {"pattern": "[*{}\\\\/@]"}
+          }
+        },
+        "network_policy_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "max_attempts_per_minute"],
+      "properties": {
+        "mode": {"$ref": "#/$defs/identifier"},
+        "max_attempts_per_minute": {"type": "integer", "minimum": 1},
+        "reserved_readback_capacity": {"type": "integer", "minimum": 0},
+        "max_concurrency": {"type": "integer", "minimum": 0}
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/action"}
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,127}$"
+    },
+    "stringSet": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "objectSchema": {
+      "type": "object",
+      "required": ["required"],
+      "properties": {
+        "type": {"enum": ["object"]},
+        "additionalProperties": {"type": "boolean"},
+        "required": {"$ref": "#/$defs/stringSet"},
+        "properties": {"type": "object"}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "risk_tier",
+        "approval_required",
+        "effect_bearing",
+        "target_schema",
+        "parameter_schema",
+        "allowed_agent_supplied_fields",
+        "trusted_resolver_fields",
+        "kernel_generated_fields",
+        "secret_reference_fields",
+        "evidence_requirements",
+        "scopes",
+        "effect_identity",
+        "provider_operation",
+        "provider_idempotency",
+        "readback",
+        "compensation",
+        "partial_effect"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "risk_tier": {"$ref": "#/$defs/identifier"},
+        "approval_required": {"type": "boolean"},
+        "effect_bearing": {"type": "boolean"},
+        "target_schema": {"$ref": "#/$defs/objectSchema"},
+        "parameter_schema": {"$ref": "#/$defs/objectSchema"},
+        "allowed_agent_supplied_fields": {"$ref": "#/$defs/stringSet"},
+        "trusted_resolver_fields": {"$ref": "#/$defs/stringSet"},
+        "kernel_generated_fields": {"$ref": "#/$defs/stringSet"},
+        "secret_reference_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "_ref$"}
+        },
+        "evidence_requirements": {"$ref": "#/$defs/stringSet"},
+        "scopes": {
+          "type": "object",
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "effect_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fields"],
+          "properties": {"fields": {"$ref": "#/$defs/stringSet"}}
+        },
+        "provider_operation": {"type": "string", "minLength": 1},
+        "provider_idempotency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "fields"],
+          "properties": {
+            "kind": {"$ref": "#/$defs/identifier"},
+            "fields": {"$ref": "#/$defs/stringSet"},
+            "retention_seconds": {"type": "integer", "minimum": 0}
+          }
+        },
+        "readback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "identity_fields",
+            "source_identity_rules",
+            "terminal_states"
+          ],
+          "properties": {
+            "operation": {"type": "string", "minLength": 1},
+            "identity_fields": {"$ref": "#/$defs/stringSet"},
+            "source_identity_rules": {"type": "object"},
+            "pending_states": {"$ref": "#/$defs/stringSet"},
+            "terminal_states": {"$ref": "#/$defs/stringSet"},
+            "consistency_profile": {"type": "string", "minLength": 1}
+          }
+        },
+        "compensation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"$ref": "#/$defs/identifier"},
+            "action": {"type": "string"},
+            "residual_obligation": {"type": "string"}
+          }
+        },
+        "partial_effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["classification"],
+          "properties": {
+            "classification": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}

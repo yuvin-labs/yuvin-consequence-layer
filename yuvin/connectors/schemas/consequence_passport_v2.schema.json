@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.yuvin.local/consequence_passport_v2.schema.json",
+  "title": "Yuvin Consequence Passport v2",
+  "description": "Portable, secret-free consequence-attestation payload transport shape.",
+  "$comment": "This schema is transport documentation, not a replacement for the canonical Passport v2 parser and shared semantic validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "canonicalization",
+    "passport_id",
+    "payload_hash",
+    "section_hashes",
+    "transition_chain_hash",
+    "issuer",
+    "subject",
+    "contract",
+    "assurance_profile",
+    "proposal_guard",
+    "evidence",
+    "authority",
+    "reservation",
+    "execution",
+    "reality",
+    "obligations",
+    "transition_chain",
+    "privacy",
+    "issuance"
+  ],
+  "properties": {
+    "schema_version": { "const": "yuvin.consequence_passport.v2" },
+    "canonicalization": { "const": "yuvin.canonical_json.v1" },
+    "passport_id": { "$ref": "#/$defs/identifier" },
+    "payload_hash": { "$ref": "#/$defs/hash" },
+    "transition_chain_hash": { "$ref": "#/$defs/hash" },
+    "section_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer", "subject", "contract", "assurance_profile", "proposal_guard",
+        "evidence", "authority", "reservation", "execution", "reality",
+        "obligations", "transition_chain", "privacy", "issuance"
+      ],
+      "properties": {
+        "issuer": { "$ref": "#/$defs/hash" },
+        "subject": { "$ref": "#/$defs/hash" },
+        "contract": { "$ref": "#/$defs/hash" },
+        "assurance_profile": { "$ref": "#/$defs/hash" },
+        "proposal_guard": { "$ref": "#/$defs/hash" },
+        "evidence": { "$ref": "#/$defs/hash" },
+        "authority": { "$ref": "#/$defs/hash" },
+        "reservation": { "$ref": "#/$defs/hash" },
+        "execution": { "$ref": "#/$defs/hash" },
+        "reality": { "$ref": "#/$defs/hash" },
+        "obligations": { "$ref": "#/$defs/hash" },
+        "transition_chain": { "$ref": "#/$defs/hash" },
+        "privacy": { "$ref": "#/$defs/hash" },
+        "issuance": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "issuer": { "$ref": "#/$defs/section" },
+    "subject": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+    "contract": { "$ref": "#/$defs/section" },
+    "assurance_profile": { "$ref": "#/$defs/section" },
+    "proposal_guard": { "$ref": "#/$defs/section" },
+    "evidence": { "$ref": "#/$defs/section" },
+    "authority": { "$ref": "#/$defs/section" },
+    "reservation": { "$ref": "#/$defs/section" },
+    "execution": { "$ref": "#/$defs/section" },
+    "reality": { "$ref": "#/$defs/section" },
+    "obligations": { "$ref": "#/$defs/section" },
+    "transition_chain": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "privacy": { "$ref": "#/$defs/section" },
+    "issuance": { "$ref": "#/$defs/section" }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,255}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "section": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    }
+  }
+}

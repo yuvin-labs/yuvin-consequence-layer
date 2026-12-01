@@ -1,0 +1,202 @@
+schema_version: yuvin.connector_definition.v2
+connector:
+  id: github
+  release: github@2026-07
+  provider: GitHub
+  source_system: github
+  category: devops
+  api_family: rest
+  api_version: "2026-03-10"
+  implementation_identity:
+    connector: github
+    implementation: github_repository_governance_adapter_v2
+  spec_identity:
+    connector: github
+    release: github@2026-07
+    actions:
+      - create_issue
+      - close_issue
+auth:
+  schemes:
+    - id: github_app_installation
+      kind: github_app
+      preferred: true
+      credential_refs:
+        - github_token_ref
+      discovered_identity:
+        - installation_id
+        - repository_id
+      short_lived_token: true
+connection:
+  resource_selectors:
+    - installation_id
+    - repository_id
+  probe: github.connection_identity
+  egress_hosts:
+    - api.github.com
+  network_policy_ref: github.network.default
+rate_limit:
+  mode: provider_headers
+  max_attempts_per_minute: 60
+  reserved_readback_capacity: 10
+  max_concurrency: 8
+actions:
+  - id: create_issue
+    risk_tier: high
+    approval_required: true
+    effect_bearing: true
+    target_schema:
+      additionalProperties: false
+      required:
+        - repository_id
+      properties:
+        repository_id:
+          type: string
+    parameter_schema:
+      additionalProperties: false
+      required:
+        - repository_id
+        - title
+        - body
+      properties:
+        repository_id:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+    allowed_agent_supplied_fields:
+      - repository_id
+      - title
+      - body
+    trusted_resolver_fields:
+      - repository_id
+      - repo_full_name
+      - repo_node_id
+    kernel_generated_fields:
+      - effect_token
+    secret_reference_fields:
+      - github_token_ref
+    evidence_requirements:
+      - repository_verified
+    scopes:
+      issues: write
+      metadata: read
+    effect_identity:
+      fields:
+        - repository_id
+        - effect_token
+    provider_operation: POST /repos/{owner}/{repo}/issues
+    provider_idempotency:
+      kind: reconcile_before_retry
+      fields:
+        - repository_id
+        - title
+      retention_seconds: 86400
+    readback:
+      operation: GET /repos/{owner}/{repo}/issues/{issue_number}
+      identity_fields:
+        - repository_id
+      source_identity_rules:
+        repository_id: $.repository_id
+      pending_states: []
+      terminal_states:
+        - open
+        - closed
+      consistency_profile: strong_immediate
+    compensation:
+      kind: semantic_reverse
+      action: close_issue
+      residual_obligation: preserve_issue_audit_history
+    partial_effect:
+      classification: fail_closed_until_source_readback
+  - id: close_issue
+    risk_tier: high
+    approval_required: true
+    effect_bearing: true
+    target_schema:
+      additionalProperties: false
+      required:
+        - repository_id
+        - issue_number
+        - issue_node_id
+      properties:
+        repository_id:
+          type: string
+        issue_number:
+          type: string
+        issue_node_id:
+          type: string
+    parameter_schema:
+      additionalProperties: false
+      required:
+        - repository_id
+        - issue_number
+        - issue_node_id
+        - closure_reason
+      properties:
+        repository_id:
+          type: string
+        issue_number:
+          type: string
+        issue_node_id:
+          type: string
+        closure_reason:
+          type: string
+          enum:
+            - completed
+            - not_planned
+    allowed_agent_supplied_fields:
+      - repository_id
+      - issue_number
+      - issue_node_id
+      - closure_reason
+    trusted_resolver_fields:
+      - repository_id
+      - repo_full_name
+      - issue_number
+      - issue_node_id
+      - current_state
+    kernel_generated_fields:
+      - effect_token
+    secret_reference_fields:
+      - github_token_ref
+    evidence_requirements:
+      - github_issue_verified_open
+    scopes:
+      issues: write
+      metadata: read
+    effect_identity:
+      fields:
+        - repository_id
+        - issue_number
+        - issue_node_id
+        - effect_token
+    provider_operation: PATCH /repos/{owner}/{repo}/issues/{issue_number}
+    provider_idempotency:
+      kind: reconcile_before_retry
+      fields:
+        - repository_id
+        - issue_number
+        - issue_node_id
+      retention_seconds: 86400
+    readback:
+      operation: GET /repos/{owner}/{repo}/issues/{issue_number}
+      identity_fields:
+        - repository_id
+        - issue_number
+        - issue_node_id
+      source_identity_rules:
+        repository_id: $.repository_id
+        issue_number: $.issue_number
+        issue_node_id: $.issue_node_id
+      pending_states: []
+      terminal_states:
+        - closed
+      consistency_profile: strong_immediate
+    compensation:
+      kind: semantic_reverse
+      action: issue.reopen
+      residual_obligation: preserve_issue_audit_history
+    partial_effect:
+      classification: fail_closed_until_source_readback

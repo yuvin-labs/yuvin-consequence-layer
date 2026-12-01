@@ -1,0 +1,85 @@
+schema_version: yuvin.connector_definition.v2
+connector:
+  id: stripe
+  release: stripe@2026-07
+  provider: Stripe
+  source_system: stripe
+  category: payments
+  api_family: rest
+  api_version: "2026-06-24.dahlia"
+  implementation_identity:
+    connector: stripe
+    implementation: stripe_payments_governance_adapter_v2
+  spec_identity:
+    connector: stripe
+    release: stripe@2026-07
+    actions:
+      - issue_refund
+auth:
+  schemes:
+    - id: stripe_restricted_api_key
+      kind: restricted_api_key
+      preferred: true
+      credential_refs: [stripe_api_key_ref]
+      discovered_identity: [account_id, account_mode, key_class]
+      short_lived_token: false
+connection:
+  resource_selectors: [account_id, account_mode]
+  probe: stripe.account.retrieve
+  egress_hosts: [api.stripe.com]
+  network_policy_ref: stripe.network.test_only.v2
+rate_limit:
+  mode: provider_headers
+  max_attempts_per_minute: 60
+  reserved_readback_capacity: 20
+  max_concurrency: 4
+actions:
+  - id: issue_refund
+    risk_tier: critical
+    approval_required: true
+    effect_bearing: true
+    target_schema:
+      additionalProperties: false
+      required: [payment_intent_id]
+      properties:
+        payment_intent_id: {type: string}
+    parameter_schema:
+      additionalProperties: false
+      required: [payment_intent_id, expected_charge_id, amount_cents, expected_refundable_amount_cents, currency, reason]
+      properties:
+        payment_intent_id: {type: string}
+        expected_charge_id: {type: string}
+        amount_cents: {type: integer, minimum: 1}
+        expected_refundable_amount_cents: {type: integer, minimum: 1}
+        currency: {type: string}
+        reason: {type: string, enum: [duplicate, fraudulent, requested_by_customer]}
+    allowed_agent_supplied_fields: [payment_intent_id, expected_charge_id, amount_cents, expected_refundable_amount_cents, currency, reason]
+    trusted_resolver_fields: [account_id, account_mode, current_status, charge_id, charge_amount_cents, amount_refunded_cents, refundable_amount_cents, currency]
+    kernel_generated_fields: [effect_token, idempotency_key]
+    secret_reference_fields: [stripe_api_key_ref]
+    evidence_requirements: [stripe_refund_guard_verified]
+    scopes: {charges_refunds: write, payment_intents: write}
+    effect_identity:
+      fields: [payment_intent_id, expected_charge_id, amount_cents, effect_token]
+    provider_operation: POST /v1/refunds
+    provider_idempotency:
+      kind: provider_key
+      fields: [payment_intent_id, amount_cents, effect_token]
+      retention_seconds: 86400
+    readback:
+      operation: GET /v1/refunds/{refund_id}
+      identity_fields: [refund_id, payment_intent_id, charge_id, amount_cents, currency]
+      source_identity_rules:
+        refund_id: $.refund_id
+        payment_intent_id: $.payment_intent_id
+        charge_id: $.charge_id
+        amount_cents: $.amount_cents
+        currency: $.currency
+      pending_states: [pending]
+      terminal_states: [succeeded, failed, canceled]
+      consistency_profile: provider_eventual
+    compensation:
+      kind: irreversible_with_obligation
+      action: ""
+      residual_obligation: record_refund_and_escalate_forward_correction
+    partial_effect: {classification: refund_may_be_pending_or_fail_after_acceptance}

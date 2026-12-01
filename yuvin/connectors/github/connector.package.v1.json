@@ -1,0 +1,71 @@
+{
+  "schema_version": "yuvin.connector_package.v1",
+  "connector_id": "github",
+  "display_name": "GitHub Issues",
+  "provider": "GitHub",
+  "category": "software_delivery",
+  "summary": "Governed GitHub issue creation and closure with repository-scoped source readback.",
+  "mode": "sandbox_and_repository_scoped",
+  "risk_tier": "high",
+  "action_group_labels": {
+    "issues": "Issues"
+  },
+  "action_groups": {
+    "issues": [
+      "create_issue",
+      "close_issue"
+    ]
+  },
+  "externally_qualified_action_ids": [
+    "create_issue",
+    "close_issue"
+  ],
+  "qualification": {
+    "implementation_action_count": 2,
+    "external_action_type_count": 2,
+    "false_verified_count": 0,
+    "duplicate_effect_count": 0,
+    "production_certified": false
+  },
+  "external_blockers": [
+    "the two actions are not qualified across the complete thirteen-dimension matrix for this release",
+    "production load and disaster recovery are not certified",
+    "independent security assessment is not complete"
+  ],
+  "webhook": {
+    "supported": false,
+    "reason": "This package uses source readback and does not claim a GitHub webhook ingress."
+  },
+  "console_capabilities": [
+    "inspect_action_contracts",
+    "inspect_qualification",
+    "inspect_connection_authority",
+    "open_action_cases"
+  ],
+  "documentation": [
+    {
+      "title": "Package overview",
+      "path": "yuvin/connectors/github/README.md"
+    },
+    {
+      "title": "Architecture",
+      "path": "yuvin/connectors/github/docs/ARCHITECTURE.md"
+    },
+    {
+      "title": "Action catalog",
+      "path": "yuvin/connectors/github/docs/ACTION_CATALOG.md"
+    },
+    {
+      "title": "Security",
+      "path": "yuvin/connectors/github/docs/SECURITY.md"
+    },
+    {
+      "title": "Operations",
+      "path": "yuvin/connectors/github/docs/OPERATIONS.md"
+    },
+    {
+      "title": "Qualification",
+      "path": "yuvin/connectors/github/docs/QUALIFICATION.md"
+    }
+  ]
+}

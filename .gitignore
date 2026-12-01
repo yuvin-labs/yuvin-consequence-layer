@@ -1,0 +1,50 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+.venv/
+**/.venv/
+**/.venv-*/
+node_modules/
+dist/
+build/
+*.egg-info/
+.portable_cache/
+logs/
+output/
+tmp/
+igm_data/
+igm.egg-info/
+importtime_*.log
+uv.lock
+dashboard/static/console/*
+!dashboard/static/console/
+!dashboard/static/console/index.html
+!dashboard/static/console/assets/
+!dashboard/static/console/assets/*.css
+!dashboard/static/console/assets/*.js
+dashboard/ui/playwright-report/
+dashboard/ui/test-results/
+.superdesign/tmp/
+.superdesign/
+.worktrees/
+
+# Local AI-client configuration can contain machine-specific preferences or
+# credentials. It must never be included in a product commit.
+.claude/settings.local.json
+
+# Local Yuvin runtime state can contain connector bindings and encrypted
+# credential payloads. It is never repository material.
+.yuvin/
+
+# Developer-local benchmark archives and release evidence live outside the
+# product repository. The tracked Yuvin integration shim remains admitted.
+/benchmarks/GPT BENCHMAKR/
+/benchmarks/ycb100_local_evidence/
+/benchmarks/ycb100_release_artifacts/
+/benchmarks/yuvin_consequencebench_100.preclean-backup/
+/benchmarks/yuvin_consequencebench_100/*
+
+# Local validation campaigns are generated evidence, not product source. The
+# already tracked canonical comparison receipts remain tracked by Git.
+/validation/*

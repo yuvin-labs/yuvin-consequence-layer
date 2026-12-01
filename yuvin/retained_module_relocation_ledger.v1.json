@@ -1,0 +1,193 @@
+{
+  "schema_version": "yuvin.retained_module_relocation_ledger.v1",
+  "source_manifest": "yuvin/retained_module_closure.v1.json",
+  "source_inventory": "yuvin/pre_relocation_source_members.v1.json",
+  "source_inventory_sha256": "sha256:e264e6d5b173c1406428f8af22a0ea1e67e6d0e8cf0718a036abd58da8e98f1a",
+  "manifest_basis": "canonical_product_after_task9",
+  "task6_kernel": {
+    "exact_relocations": [
+      {
+        "source": "core/fluid/capability.py",
+        "target": "yuvin/kernel/fluid/capability.py"
+      },
+      {
+        "source": "core/idle/cap_reaper.py",
+        "target": "yuvin/kernel/idle/cap_reaper.py"
+      },
+      {
+        "source": "core/universal/operating_contracts.py",
+        "target": "yuvin/kernel/operating_contracts.py"
+      }
+    ],
+    "prefix_relocations": [
+      {
+        "source_prefix": "core/security/",
+        "target_prefix": "yuvin/kernel/security/"
+      },
+      {
+        "source_prefix": "core/universal/agent_os/",
+        "target_prefix": "yuvin/kernel/"
+      }
+    ],
+    "package_data_relocations": [
+      {
+        "source_prefix": "core/universal/agent_os/action_packs/",
+        "target_prefix": "yuvin/kernel/action_packs/"
+      }
+    ],
+    "retained_sources_until_task11": [
+      "core/__init__.py",
+      "core/fluid/__init__.py",
+      "core/idle/__init__.py",
+      "core/universal/__init__.py"
+    ],
+    "task11_intentional_source_retirements": [
+      "core/__init__.py",
+      "core/fluid/__init__.py",
+      "core/idle/__init__.py",
+      "core/universal/__init__.py"
+    ],
+    "relocated_but_not_reachable_from_product_entries": [
+      "yuvin/kernel/fluid/capability.py",
+      "yuvin/kernel/idle/cap_reaper.py"
+    ]
+  },
+  "task7_connectors": {
+    "module_prefix_relocations": [
+      {
+        "source_prefix": "core/universal/agent_os/connector/github/",
+        "target_prefix": "yuvin/connectors/github/"
+      },
+      {
+        "source_prefix": "core/universal/agent_os/connector/stripe/",
+        "target_prefix": "yuvin/connectors/stripe/"
+      }
+    ],
+    "package_data_prefix_relocations": [
+      {
+        "source_prefix": "core/universal/agent_os/connector/github/",
+        "target_prefix": "yuvin/connectors/github/"
+      },
+      {
+        "source_prefix": "core/universal/agent_os/connector/stripe/",
+        "target_prefix": "yuvin/connectors/stripe/"
+      },
+      {
+        "source_prefix": "core/universal/agent_os/connector_schemas/",
+        "target_prefix": "yuvin/connectors/schemas/"
+      }
+    ],
+    "package_data_exact_relocations": [
+      {
+        "source": "core/universal/agent_os/connectors/connector_path_inventory.v1.json",
+        "target": "yuvin/connectors/connector_path_inventory.v1.json"
+      }
+    ]
+  },
+  "task8_operator": {
+    "relocations": [
+      {
+        "source": "dashboard/__init__.py",
+        "target": "yuvin/operator/__init__.py"
+      },
+      {
+        "source": "dashboard/action_service.py",
+        "target": "yuvin/operator/action_service.py"
+      },
+      {
+        "source": "dashboard/console_command_descriptors.py",
+        "target": "yuvin/operator/console_command_descriptors.py"
+      },
+      {
+        "source": "dashboard/product_control_command_descriptors.py",
+        "target": "yuvin/operator/product_control_command_descriptors.py"
+      },
+      {
+        "source": "dashboard/route_mounts.py",
+        "target": "yuvin/operator/routes/__init__.py"
+      },
+      {
+        "source": "dashboard/routes/actions_v1.py",
+        "target": "yuvin/operator/routes/actions_v1.py"
+      },
+      {
+        "source": "dashboard/routes/actions_v2.py",
+        "target": "yuvin/operator/routes/actions_v2.py"
+      },
+      {
+        "source": "dashboard/routes/consequence_passports_v2.py",
+        "target": "yuvin/operator/routes/consequence_passports_v2.py"
+      },
+      {
+        "source": "dashboard/routes/health.py",
+        "target": "yuvin/operator/routes/health.py"
+      },
+      {
+        "source": "dashboard/routes/productization_v2.py",
+        "target": "yuvin/operator/routes/productization_v2.py"
+      },
+      {
+        "source": "dashboard/routes/proposals_v1.py",
+        "target": "yuvin/operator/routes/proposals_v1.py"
+      },
+      {
+        "source": "dashboard/routes/runtime_profile.py",
+        "target": "yuvin/operator/routes/runtime_profile.py"
+      },
+      {
+        "source": "dashboard/routes/stripe_webhooks_v2.py",
+        "target": "yuvin/operator/routes/stripe_webhooks_v2.py"
+      },
+      {
+        "source": "dashboard/static_assets.py",
+        "target": "yuvin/operator/static_assets.py"
+      },
+      {
+        "source": "dashboard/static/console/assets/index-CZ2OqAyg.js",
+        "target": "yuvin/operator/static/console/assets/index-CozPdCRW.js"
+      },
+      {
+        "source": "dashboard/static/console/assets/index-DtAT8wk7.css",
+        "target": "yuvin/operator/static/console/assets/index-B3AX54eb.css"
+      },
+      {
+        "source": "dashboard/static/console/index.html",
+        "target": "yuvin/operator/static/console/index.html"
+      }
+    ],
+    "deletions": [
+      {
+        "source": "dashboard/context.py",
+        "reason": "request_context_side_channel_removed"
+      },
+      {
+        "source": "dashboard/dependencies.py",
+        "reason": "operator_services_boundary_replaced_dashboard_dependencies"
+      },
+      {
+        "source": "dashboard/routes/__init__.py",
+        "reason": "empty_dashboard_route_package_retired"
+      },
+      {
+        "source": "dashboard/routes/admin_gate.py",
+        "reason": "legacy_admin_mutation_gate_retired"
+      }
+    ],
+    "additions": [
+      {
+        "target": "yuvin/operator/middleware.py",
+        "reason": "trusted_principal_and_admin_mutation_middleware"
+      },
+      {
+        "target": "yuvin/operator/services.py",
+        "reason": "six_collaborator_operator_authority_boundary"
+      }
+    ],
+    "external_dependency_deletions": [
+      {
+        "dependency": "contextvars",
+        "reason": "request_context_side_channel_removed"
+      }
+    ]
+  }
+}

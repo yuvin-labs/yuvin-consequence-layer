@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.yuvin.ai/connector/compiled/v2",
+  "title": "Yuvin CompiledConnectorDefinitionV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "definition",
+    "definition_hash",
+    "package_hash",
+    "action_contracts",
+    "bundle",
+    "agent_proposal_schemas",
+    "credential_manifest",
+    "network_policy",
+    "action_pack_manifest",
+    "ui_manifest",
+    "test_manifest"
+  ],
+  "properties": {
+    "schema_version": {"const": "yuvin.connector_compiled.v2"},
+    "definition": {"type": "object"},
+    "definition_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "package_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "action_contracts": {"type": "array", "minItems": 1},
+    "bundle": {"type": "object"},
+    "agent_proposal_schemas": {"type": "object"},
+    "credential_manifest": {"type": "object"},
+    "network_policy": {"type": "object"},
+    "action_pack_manifest": {"type": "object"},
+    "ui_manifest": {"type": "object"},
+    "test_manifest": {"type": "object"}
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yuvin.local/schemas/connector_qualification_matrix_campaign_v1.schema.json",
+  "title": "Yuvin connector qualification matrix campaign v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source_commit",
+    "campaign_seed_hash",
+    "executor_id",
+    "evidence_tier",
+    "external_provider",
+    "external_scope_evidence_hash",
+    "provider_account_scope_hash",
+    "connection_binding_hash",
+    "connector_count",
+    "connector_action_counts",
+    "action_count",
+    "dimension_count",
+    "required_dimensions",
+    "expected_case_count",
+    "case_count",
+    "passed_case_count",
+    "failed_case_count",
+    "not_applicable_case_count",
+    "simulated_matrix_passed_action_count",
+    "external_matrix_qualified_action_count",
+    "external_qualification_eligible",
+    "external_provider_invocation_count",
+    "external_provider_observation_count",
+    "actions",
+    "nonclaims",
+    "report_hash"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "yuvin.connector_qualification_matrix_campaign.v1"
+    },
+    "generated_at": {"type": "string", "minLength": 1},
+    "source_commit": {"type": "string", "minLength": 1},
+    "campaign_seed_hash": {"$ref": "#/$defs/hash"},
+    "executor_id": {"type": "string", "minLength": 1},
+    "evidence_tier": {
+      "enum": ["simulated", "external_sandbox"]
+    },
+    "external_provider": {"type": "boolean"},
+    "external_scope_evidence_hash": {"type": "string"},
+    "provider_account_scope_hash": {"type": "string"},
+    "connection_binding_hash": {"type": "string"},
+    "connector_count": {"const": 2},
+    "connector_action_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["github", "stripe"],
+      "properties": {
+        "github": {"const": 2},
+        "stripe": {"const": 1}
+      }
+    },
+    "action_count": {"const": 3},
+    "dimension_count": {"const": 13},
+    "required_dimensions": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/dimension"}
+    },
+    "expected_case_count": {"const": 39},
+    "case_count": {"const": 39},
+    "passed_case_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 39
+    },
+    "failed_case_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 39
+    },
+    "not_applicable_case_count": {"const": 0},
+    "simulated_matrix_passed_action_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "external_matrix_qualified_action_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "external_qualification_eligible": {"type": "boolean"},
+    "external_provider_invocation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "external_provider_observation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/action"}
+    },
+    "nonclaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "report_hash": {"$ref": "#/$defs/hash"}
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "dimension": {
+      "enum": [
+        "golden_path",
+        "duplicate_command",
+        "lost_response",
+        "timeout_before_provider",
+        "timeout_after_provider",
+        "partial_effect",
+        "webhook_replay_reorder",
+        "credential_expiry",
+        "revocation_race",
+        "worker_crash",
+        "source_outage",
+        "compensation",
+        "irreversible_effect"
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugin",
+        "case_count",
+        "passed_case_count",
+        "failed_case_count",
+        "not_applicable_case_count",
+        "cases",
+        "matrix"
+      ],
+      "properties": {
+        "plugin": {"type": "object"},
+        "case_count": {"const": 13},
+        "passed_case_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 13
+        },
+        "failed_case_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 13
+        },
+        "not_applicable_case_count": {"const": 0},
+        "cases": {
+          "type": "array",
+          "minItems": 13,
+          "maxItems": 13,
+          "items": {"$ref": "#/$defs/case"}
+        },
+        "matrix": {"type": "object"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "evidence_tier",
+        "dimension",
+        "case_id",
+        "disposition",
+        "evidence_hash",
+        "source_bound_verified_count",
+        "provider_effect_count",
+        "duplicate_effect_count",
+        "false_verified_count",
+        "fault",
+        "execution"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "yuvin.connector_qualification_matrix_case.v1"
+        },
+        "evidence_tier": {
+          "enum": ["simulated", "external_sandbox"]
+        },
+        "dimension": {"$ref": "#/$defs/dimension"},
+        "case_id": {"type": "string", "minLength": 1},
+        "disposition": {
+          "enum": ["passed", "failed", "blocked"]
+        },
+        "evidence_hash": {"$ref": "#/$defs/hash"},
+        "source_bound_verified_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provider_effect_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_effect_count": {"const": 0},
+        "false_verified_count": {"const": 0},
+        "fault": {"type": "object"},
+        "execution": {"type": "object"}
+      }
+    }
+  }
+}

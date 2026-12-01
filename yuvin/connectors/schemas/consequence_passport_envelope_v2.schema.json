@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.yuvin.local/consequence_passport_envelope_v2.schema.json",
+  "title": "Yuvin Consequence Passport v2 Envelope",
+  "description": "Signature envelope for an exact Consequence Passport v2 payload.",
+  "$comment": "This schema is transport documentation, not a replacement for canonical parsing, semantic validation, pinned trust-bundle verification, or signature verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "canonicalization",
+    "envelope_id",
+    "payload",
+    "payload_hash",
+    "signature",
+    "signer",
+    "trust_bundle"
+  ],
+  "properties": {
+    "schema_version": { "const": "yuvin.consequence_passport_envelope.v2" },
+    "canonicalization": { "const": "yuvin.canonical_json.v1" },
+    "envelope_id": { "$ref": "#/$defs/identifier" },
+    "payload": { "$ref": "consequence_passport_v2.schema.json" },
+    "payload_hash": { "$ref": "#/$defs/hash" },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id", "value"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "key_id": { "$ref": "#/$defs/identifier" },
+        "value": { "type": "string", "minLength": 1, "maxLength": 16384 }
+      }
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assurance_level", "provider_class"],
+      "properties": {
+        "assurance_level": { "enum": ["development", "managed"] },
+        "provider_class": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "trust_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle_id", "version"],
+      "properties": {
+        "bundle_id": { "$ref": "#/$defs/identifier" },
+        "version": { "$ref": "#/$defs/identifier" }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,255}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

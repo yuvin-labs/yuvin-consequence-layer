@@ -1,0 +1,176 @@
+{
+  "schema_version": "yuvin.console_surface_inventory.v1",
+  "generated_at": "2026-07-25T00:00:00Z",
+  "plan_ref": "docs/YUVIN_PRODUCTIZATION_AND_CONSOLE_REBUILD_PLAN.md#workstream-0-baseline-and-freeze",
+  "scope": "Workstream 0 frozen baseline for current console route, read, command, service-owner, and target API v2 boundary.",
+  "inventory_hash": "sha256:00a589acfde9e7750208dee7cdded79cf93a2d79176c9d3335c156b89a407c17",
+  "current_console_routes": [
+    {
+      "surface_id": "browser.console",
+      "path_pattern": "/console/*",
+      "owner": "dashboard.route_mounts.mount_console_ui",
+      "route_source": "dashboard/route_mounts.py",
+      "frontend_source": "dashboard/ui/src",
+      "operator_visible": true,
+      "mutating": false,
+      "removal_allowed": false,
+      "replacement_target": "/console-next after parity evidence"
+    },
+    {
+      "surface_id": "api.console",
+      "path_pattern": "/api/console/*",
+      "owner": "dashboard.routes.console",
+      "route_source": "dashboard/routes/console.py",
+      "operator_visible": true,
+      "mutating": true,
+      "removal_allowed": false,
+      "replacement_target": "/api/v2/action-cases and later API v2 operations endpoints"
+    },
+    {
+      "surface_id": "api.actions_v1",
+      "path_pattern": "/api/v1/actions*",
+      "owner": "dashboard.routes.actions_v1",
+      "route_source": "dashboard/routes/actions_v1.py",
+      "operator_visible": true,
+      "mutating": true,
+      "removal_allowed": false,
+      "replacement_target": "read parity via /api/v2/action-cases; commands remain v1 until API v2 command envelopes are specified"
+    }
+  ],
+  "read_model_sources": [
+    {
+      "source_id": "canonical_action_query",
+      "file": "core/universal/agent_os/action_query_service.py",
+      "functions_or_types": [
+        "ActionQueryService.get_action",
+        "ActionQueryService.list_actions",
+        "ActionQueryService.task_summary"
+      ],
+      "authority": "canonical read model over action store",
+      "writer": false
+    },
+    {
+      "source_id": "canonical_action_view",
+      "file": "core/universal/agent_os/action_read_models.py",
+      "functions_or_types": [
+        "CanonicalActionView",
+        "CanonicalActionTimelineEntry",
+        "ActionDescriptor",
+        "TaskActionSummary"
+      ],
+      "authority": "view contract only",
+      "writer": false
+    },
+    {
+      "source_id": "console_read_models",
+      "file": "dashboard/routes/console.py",
+      "functions_or_types": [
+        "api_console_overview",
+        "api_console_runs",
+        "api_console_actions",
+        "api_console_approval_detail",
+        "api_console_receipts"
+      ],
+      "authority": "operator-shaped compatibility and canonical reads",
+      "writer": false
+    }
+  ],
+  "command_sources": [
+    {
+      "source_id": "canonical_action_commands",
+      "file": "dashboard/routes/actions_v1.py",
+      "functions_or_types": [
+        "api_v1_action_command",
+        "api_v1_action_approve",
+        "api_v1_action_deny",
+        "api_v1_action_request_proof",
+        "api_v1_action_cancel",
+        "api_v1_action_retry_readback",
+        "api_v1_action_start_compensation"
+      ],
+      "requires": [
+        "trusted principal",
+        "expected_state",
+        "expected_state_version",
+        "Idempotency-Key"
+      ],
+      "writer": true,
+      "canonical_authority": "ActionCommandService"
+    },
+    {
+      "source_id": "console_policy_controls",
+      "file": "dashboard/routes/console.py",
+      "functions_or_types": [
+        "api_console_policy_record",
+        "api_console_decision",
+        "api_console_task_submit",
+        "api_console_connector_spec_save"
+      ],
+      "requires": [
+        "upstream authority gate or canonical governed path depending on route"
+      ],
+      "writer": true,
+      "canonical_authority": "legacy compatibility or canonical command/proposal path; must be retired path-by-path only after parity evidence"
+    }
+  ],
+  "service_owner_sources": [
+    {
+      "source_id": "one_action_service_graph",
+      "file": "yuvin/service_container.py",
+      "functions_or_types": [
+        "YuvinServiceContainer.build",
+        "YuvinServiceContainer.action_services",
+        "YuvinServiceContainer.ownership_report"
+      ],
+      "invariant": "query, transition, command, reservation, execution, readback, and compensation share the app-owned canonical graph"
+    },
+    {
+      "source_id": "dashboard_action_composition",
+      "file": "dashboard/action_service.py",
+      "functions_or_types": [
+        "DashboardActionServices",
+        "get_action_services",
+        "trusted_principal_from_request",
+        "action_http_error"
+      ],
+      "invariant": "requests use injected app-owned services when present"
+    }
+  ],
+  "target_product_api_v2": [
+    {
+      "surface_id": "api.action_cases_v2",
+      "path_pattern": "/api/v2/action-cases*",
+      "owner": "dashboard.routes.actions_v2",
+      "route_source": "dashboard/routes/actions_v2.py",
+      "contract_source": "core/universal/agent_os/action_case_projection.py",
+      "operator_visible": true,
+      "mutating": false,
+      "removal_allowed": false
+    },
+    {
+      "surface_id": "api.intervention_cases_v2",
+      "path_pattern": "/api/v2/intervention-cases*",
+      "owner": "dashboard.routes.actions_v2",
+      "route_source": "dashboard/routes/actions_v2.py",
+      "contract_source": "core/universal/agent_os/action_case_projection.py",
+      "operator_visible": true,
+      "mutating": false,
+      "removal_allowed": false
+    }
+  ],
+  "tests_likely_affected": [
+    "tests/test_yuvin_route_inventory.py",
+    "tests/test_yuvin_actions_v1_api.py",
+    "tests/test_console_runs.py",
+    "tests/test_action_query_service.py",
+    "tests/test_action_read_models.py",
+    "tests/test_yuvin_service_container.py",
+    "tests/test_yuvin_surface_registry.py"
+  ],
+  "freeze_rules": [
+    "The existing console and /api/console routes are not removed by this inventory.",
+    "API v2 action cases are read-only projections over canonical action reads.",
+    "Compatibility records remain read-only and cannot become command input.",
+    "Commands require exact expected state, expected state version, descriptor binding when required, trusted identity, and idempotency."
+  ]
+}
